@@ -383,7 +383,10 @@ function setAudioUI(playing){
 }
 $('music').onclick=async()=>{
   if(!song.paused){song.pause();return}
-  if(!song.getAttribute('src')){song.src=asset('song');song.volume=.7}
+  if(!song.getAttribute('src')){
+  song.src="music.mp3";
+  song.volume=0.4;
+}
   try {await song.play()} catch {setAudioUI(false);$('musicText').textContent='Try music again'}
 };
 song.onplaying=()=>setAudioUI(true);
